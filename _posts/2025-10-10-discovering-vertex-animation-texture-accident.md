@@ -2,7 +2,7 @@
 layout: post
 title: Point-Cloud Animation & Vertex Animation
 excerpt: "A 2021 prototype that encoded Kinect point clouds into EXR frames — unknowingly reflecting more data-oriented vertex animation and DOTS pipelines now seen." # add in compute shader
-categories: [Tech💡]
+categories: [Research👨‍🔬,Tech💡]
 comments: true
 image:
   feature: feature/11.jpg

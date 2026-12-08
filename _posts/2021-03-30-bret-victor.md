@@ -3,7 +3,7 @@ layout: post
 title: "The Future of Programming & The Humane Representation of Thought"
 date: 2021-03-30
 excerpt: "A real-time write-up of two Bret Victor talks on programming, interface design and the spatial representation of information."
-categories: [Tech💡]
+categories: [Tech💡,Research👨‍🔬]
 comments: true
 image:
   feature: feature/bret-victor.PNG

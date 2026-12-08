@@ -1,15 +1,16 @@
 ---
 layout: post
 llm: true
-wip: true
 title: "Modding or Developing a VR Game? Use This 3D Interaction Skill"
 excerpt: "A surge of VR game mods have resulted in some difficult decisions for developers to migrate 2D to 3D interaction. This post serves to cover a signficant portion of interaction design considerations which has resulted in a list of protocols to consider at each interactive component. A .md skill file is available to injest ergonomics, torso-level UI, depth of field, and the One Euro filter for ray and gun smoothing."
-categories: [research👨‍🔬, VR🥽, Download🔻]
+categories: [WIP🚧] 
 comments: true
 image:
   feature: feature/vr-skill.png
   rounded_thumbnail: true
 ---
+
+<!-- [Research👨‍🔬, VR🥽, Download🔻] -->
 
 Moving a game from a flat screen to VR has been gaining more traction and after running through many of these mods, I highly encourage the following to be considered. I have included a `2d-to-vr-interaction` skill.md which you can use to audit the state of your project currently and allow an agent to plan and implement based on best practices. Controls, UI and visual effects that feel natural on a gamepad or mouse can be tiring, imprecise or even nauseating in a headset. Here are the guidelines I'd hand to any VR modder.
 

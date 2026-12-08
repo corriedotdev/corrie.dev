@@ -193,8 +193,7 @@ a.read-more {
 }
 .promo-item.lead {
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.01em;
 }
 
 /* Store buttons — squarer with rounded corners, centered beside the text */
@@ -215,6 +214,7 @@ a.read-more {
   transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
 }
 .promo-buy i { font-size: 13px; }
+.promo-ico { width: 14px; height: 14px; fill: currentColor; flex: 0 0 auto; }
 .promo-buy:hover { transform: scale(1.05); }
 .promo-buy--steam:hover { background: #1b2838; color: #fff; }
 .promo-buy--meta:hover  { background: #0082fb; color: #fff; }
@@ -398,21 +398,6 @@ a.read-more {
 }
 .wip-banner strong { color: #5c3d00; }
 .wip-banner__icon { font-size: 1.15rem; line-height: 1; }
-
-.wip-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  background: #F5A623;
-  color: #3a2600;
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.1rem 0.5rem;
-  border-radius: 999px;
-  vertical-align: middle;
-}
 
 /* VR audit checklist */
 .vr-checklist {

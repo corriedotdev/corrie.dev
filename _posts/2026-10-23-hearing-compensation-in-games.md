@@ -3,7 +3,7 @@ layout: post
 llm: true
 title: "Asymmetrical Hearing Compensation in Games. Interactive test inside."
 excerpt: "A single stereo output won't help hearing balance. If one ear hears frequencies more than the other, you will need to identify this on a per player basis. Here is a hearing tool to support asymmetrical hearing compensation for games such as call of duty, you can export the settings from left/right EQ slider values to dial straight into Modern Warfare, Black Ops or any channel equaliser."
-categories: [Research👨‍🔬,Download🔻]
+categories: [WIP🚧]
 image:
   feature: feature/audio.png
   rounded_thumbnail: true
