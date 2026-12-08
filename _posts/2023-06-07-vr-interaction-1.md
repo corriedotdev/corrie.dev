@@ -1,6 +1,7 @@
 ---
 layout: post
 llm: true
+promo_video: /img/gallery/xr-interface.mp4
 title: "Modular 3D Interfaces for Accessible VR Applications"
 excerpt: "3D Interfaces are the future. Published in Springer Nature VR Book, im going to go over the main points of the framework Ive developed so you can create a UI that supports an accessible first design approach while also supporting multimodal input, future proofing your UI for all input mediums."
 categories: [VR🥽,Publication📕]

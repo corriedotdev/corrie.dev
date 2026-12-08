@@ -167,33 +167,57 @@ a.read-more {
 
 .announcement-banner {
   width: 100%;
-  height: 30px; /* Increased height for better visibility */
+  height: 34px;
   background-color: #EA2E99;
+  background-image: linear-gradient(90deg, #d1067d 0%, #EA2E99 45%, #ff3ea5 100%);
   color: white;
-  font-size: 16px;
-  font-weight: bold;
   position: fixed;
   top: 0;
   left: 0;
   z-index: 1000;
   display: flex;
-  justify-content: center;
   align-items: center;
-  text-align: center;
+  justify-content: center;
+  gap: 12px;
+  overflow: hidden;
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3); /* Subtle shadow for depth */
   animation: slideDown 0.5s ease-out; /* Smooth entrance animation */
 }
 
-.announcement-banner a {
-  text-decoration: none;
-  padding: 10px 25px;
-  border-radius: 5px;
-  transition: background 0.3s ease-in-out, transform 0.2s ease-in-out;
+/* Static centered promo text */
+.promo-item {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.promo-item.lead {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
-.announcement-banner a:hover {
-  transform: scale(1.05);
+/* Store buttons — squarer with rounded corners, centered beside the text */
+.promo-buy {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #fff;
+  color: #d1067d;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
 }
+.promo-buy i { font-size: 13px; }
+.promo-buy:hover { transform: scale(1.05); }
+.promo-buy--steam:hover { background: #1b2838; color: #fff; }
+.promo-buy--meta:hover  { background: #0082fb; color: #fff; }
 
 /* Animation for smooth entrance */
 @keyframes slideDown {
@@ -207,16 +231,10 @@ a.read-more {
   }
 }
 
-
-.announcement-link {
-  color: white; /* Text color */
-  font-size: 20px; /* Font size for the banner text */
-  
-  text-decoration: none; /* Remove underline */
-}
-
-.announcement-link:hover {
-  color: black; /* Change text color on hover */
+@media (max-width: 600px) {
+  .announcement-banner { gap: 8px; }
+  .promo-item { font-size: 12px; }
+  .promo-buy  { font-size: 10.5px; padding: 4px 9px; }
 }
 
 
@@ -354,13 +372,46 @@ a.read-more {
   }
 
   &.disabled {
-    opacity: 0.35;
+    visibility: hidden;
     pointer-events: none;
   }
 }
 
 .pagination-info {
   font-size: 14px;
+}
+
+/* Work-in-progress marker */
+.wip-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #fff6e5;
+  border: 1px solid #f3c969;
+  border-left: 4px solid #F5A623;
+  color: #7a5200;
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  margin: 0 0 1.4rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.wip-banner strong { color: #5c3d00; }
+.wip-banner__icon { font-size: 1.15rem; line-height: 1; }
+
+.wip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: #F5A623;
+  color: #3a2600;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  vertical-align: middle;
 }
 
 /* VR audit checklist */

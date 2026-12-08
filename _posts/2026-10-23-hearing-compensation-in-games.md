@@ -1,9 +1,9 @@
 ---
 layout: post
 llm: true
-title: "Asymmetrical Hearing Compensation in Games. With Skill.md"
+title: "Asymmetrical Hearing Compensation in Games. Interactive test inside."
 excerpt: "A single stereo output won't help hearing balance. If one ear hears frequencies more than the other, you will need to identify this on a per player basis. Here is a hearing tool to support asymmetrical hearing compensation for games such as call of duty, you can export the settings from left/right EQ slider values to dial straight into Modern Warfare, Black Ops or any channel equaliser."
-categories: [game dev👾]
+categories: [Research👨‍🔬,Download🔻]
 image:
   feature: feature/audio.png
   rounded_thumbnail: true
@@ -12,7 +12,7 @@ comments: true
 
 Most of us don't hear the same out of both ears. A head cold that never fully cleared, years of shooting without plugs, or just the luck of the draw — small left/right differences are extremely common and usually go unnoticed in day-to-day life. In a competitive shooter they matter a lot. Directional audio is how you place footsteps, reloads and gunfire, and if one ear is quieter at the frequencies those sounds live in, everything drifts slightly toward your stronger side. You end up turning the wrong way.
 
-## EQ doesn't fix it
+## Here is a tool to get your settings
 
 Games like *Modern Warfare* and *Black Ops* ship with an audio equaliser, but it usually applies the **same** curve to both ears. That's great for taste — more bass, crisper highs — and useless for balance, because the problem isn't the overall tone, it's the **difference between your ears**. Boosting 4&nbsp;kHz on both channels keeps the imbalance exactly where it was; it just makes it louder.
 
@@ -20,8 +20,6 @@ What you actually want is a **per-channel correction**: a small boost on the wea
 
 <iframe src="/tools/hearing-compensation/" width="100%" height="900" style="border:0;max-width:760px"
   allow="autoplay" title="Ear Balance Tuner"></iframe>
-
-## Here is a tool to get your settings
 
 The hard part is knowing how much to boost and where. You can't eyeball it. So I built a small browser tool that runs a quick per-ear threshold test — a tone fades up in one ear at a time across eight frequencies, and you tap the moment you hear it. The quieter a tone you can detect, the better that ear hears that pitch. From the gap between your ears it works out a left/right correction.
 
@@ -37,7 +35,6 @@ A few things worth knowing before you trust the numbers:
 A browser can't be calibrated to real-world decibels, so this measures the *relative balance* between your ears, not your absolute hearing. That's exactly what you need to even out game audio, and nothing more. If you notice a persistent difference between your ears, ringing, or any pain, that's worth raising with an audiologist rather than an EQ slider.
 
 Give it a go and set your game's equaliser to match — footsteps should snap back to where they actually are.
-
 
 ## Here is a skill
 

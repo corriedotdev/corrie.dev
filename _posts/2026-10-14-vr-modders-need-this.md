@@ -1,9 +1,10 @@
 ---
 layout: post
 llm: true
+wip: true
 title: "Modding or Developing a VR Game? Use This 3D Interaction Skill"
 excerpt: "A surge of VR game mods have resulted in some difficult decisions for developers to migrate 2D to 3D interaction. This post serves to cover a signficant portion of interaction design considerations which has resulted in a list of protocols to consider at each interactive component. A .md skill file is available to injest ergonomics, torso-level UI, depth of field, and the One Euro filter for ray and gun smoothing."
-categories: [game dev👾, VR🥽]
+categories: [research👨‍🔬, VR🥽, Download🔻]
 comments: true
 image:
   feature: feature/vr-skill.png

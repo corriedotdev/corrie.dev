@@ -4,14 +4,21 @@ layout: default
 
 <h1 class="sr-only">{{ site.title }}: {{ site.tagline }}</h1>
 
-<!-- Announcement Banner -->
+<!-- Announcement Banner: Pixel Arcade VR promo ticker -->
+{% assign steam_url = "https://store.steampowered.com/app/2603560/Pixel_Arcade" %}
+{% assign meta_url = "https://www.meta.com/experiences/pixel-arcade/8730835970332007/" %}
 <div class="announcement-banner">
-  <a href="https://pixelarcadevr.com/press" class="announcement-link" target="_blank" rel="noopener">
-    Pixel Arcade VR Out Now ➡🔗
-  </a>
+  <span class="promo-item lead">🎮 Pixel Arcade™ VR — Out Now</span>
+  <a class="promo-buy promo-buy--steam" href="{{ steam_url }}" target="_blank" rel="noopener"
+     aria-label="Buy Pixel Arcade VR on Steam"><i class="fa-brands fa-steam" aria-hidden="true"></i> Steam</a>
+  <a class="promo-buy promo-buy--meta" href="{{ meta_url }}" target="_blank" rel="noopener"
+     aria-label="Get Pixel Arcade VR on Meta Quest"><i class="fa-brands fa-meta" aria-hidden="true"></i> Meta</a>
 </div>
 
 
+{% if paginator.page == 1 %}
+  {% include you-might-like.html %}
+{% endif %}
 
 
 {% for post in paginator.posts %}
@@ -57,6 +64,7 @@ layout: default
 
     <h4>
       <a href="{{ site.url }}{{ post.url }}" class="post-title" title="{{ post.title | escape }}">{{ post.title }}</a>
+      {% if post.wip %}<span class="wip-badge">🚧 WIP</span>{% endif %}
       {% if post.link %}
       <a class="post-title-link" href="{{ post.link }}" target="_blank" title="{{ post.title | escape }}"><i class="fa fa-external-link"></i></a>
       {% endif %}
@@ -94,9 +102,9 @@ layout: default
   <span class="pagination-info">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
 
   {% if paginator.next_page %}
-  <a class="pagination-btn" href="{{ site.url }}{{ paginator.next_page_path }}" rel="next">Older &rarr;</a>
+  <a class="pagination-btn" href="{{ site.url }}{{ paginator.next_page_path }}" rel="next">More &rarr;</a>
   {% else %}
-  <span class="pagination-btn disabled">Older &rarr;</span>
+  <span class="pagination-btn disabled">More &rarr;</span>
   {% endif %}
 </nav>
 {% endif %}

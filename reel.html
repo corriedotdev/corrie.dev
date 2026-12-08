@@ -1,0 +1,313 @@
+---
+layout: null
+title: Reels
+permalink: /reel/
+noindex: true
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <title>Reels | Corrie Dev</title>
+  <link rel="shortcut icon" href="/favicon.png">
+  <style>
+    :root{
+      --pink:#e80a89;
+      --ink:#fff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+    html,body{height:100%;background:#000;color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      overflow:hidden;}
+
+    /* vertical snapping feed */
+    .feed{
+      height:100svh;height:100dvh;
+      overflow-y:scroll;scroll-snap-type:y mandatory;
+      scrollbar-width:none;
+    }
+    .feed::-webkit-scrollbar{display:none;}
+
+    .reel{
+      position:relative;height:100svh;height:100dvh;width:100%;
+      scroll-snap-align:start;scroll-snap-stop:always;
+      overflow:hidden;background:#0a0a0a;
+      display:flex;align-items:flex-end;justify-content:center;
+    }
+    .reel video{
+      position:absolute;inset:0;width:100%;height:100%;
+      object-fit:cover;background:#0a0a0a;
+    }
+    /* readability gradient */
+    .reel::after{
+      content:"";position:absolute;inset:0;pointer-events:none;
+      background:
+        linear-gradient(to top, rgba(0,0,0,.82) 0%, rgba(0,0,0,.35) 32%, rgba(0,0,0,0) 55%),
+        linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 22%);
+    }
+
+    /* top progress bar */
+    .bar{position:absolute;top:0;left:0;right:0;height:3px;z-index:6;background:rgba(255,255,255,.18);}
+    .bar > span{display:block;height:100%;width:0;background:var(--pink);transition:width .18s linear;}
+
+    /* top chrome */
+    .top{
+      position:fixed;top:0;left:0;right:0;z-index:20;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:calc(14px + env(safe-area-inset-top)) 16px 14px;
+      pointer-events:none;
+    }
+    .brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.2px;
+      text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:auto;}
+    .brand a{color:#fff;text-decoration:none;}
+    .brand .tag{font-size:12px;font-weight:600;color:#fff;background:var(--pink);
+      padding:2px 8px;border-radius:999px;}
+    .close{pointer-events:auto;color:#fff;text-decoration:none;font-size:26px;line-height:1;
+      width:40px;height:40px;display:grid;place-items:center;border-radius:50%;
+      background:rgba(0,0,0,.28);backdrop-filter:blur(4px);}
+
+    /* content block */
+    .meta{
+      position:relative;z-index:5;width:100%;max-width:720px;
+      padding:0 78px calc(30px + env(safe-area-inset-bottom)) 20px;
+    }
+    .pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+    .pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;
+      background:rgba(255,255,255,.14);backdrop-filter:blur(4px);
+      border:1px solid rgba(255,255,255,.18);}
+    .pill.ai{background:rgba(232,10,137,.9);border-color:transparent;
+      display:inline-flex;align-items:center;gap:5px;}
+    .ttl{font-size:clamp(20px,5.2vw,28px);font-weight:800;line-height:1.18;
+      text-shadow:0 2px 10px rgba(0,0,0,.55);margin-bottom:10px;}
+    .cap{min-height:44px;font-size:15px;line-height:1.4;color:#eaeaea;
+      text-shadow:0 1px 6px rgba(0,0,0,.65);margin-bottom:16px;max-width:560px;}
+    .cap b{color:#fff;font-weight:700;}
+    .read{display:inline-flex;align-items:center;gap:8px;
+      background:#fff;color:#0a0a0a;font-weight:700;font-size:14px;
+      padding:11px 18px;border-radius:999px;text-decoration:none;
+      transition:transform .12s ease;}
+    .read:active{transform:scale(.96);}
+    .read .arr{transition:transform .15s ease;}
+    .read:hover .arr{transform:translateX(3px);}
+    .byline{margin-top:12px;font-size:12px;color:#bdbdbd;display:flex;align-items:center;gap:8px;}
+    .byline .dot{width:3px;height:3px;border-radius:50%;background:#777;}
+
+    /* right action rail */
+    .rail{
+      position:absolute;z-index:5;right:10px;bottom:calc(30px + env(safe-area-inset-bottom));
+      display:flex;flex-direction:column;align-items:center;gap:20px;
+    }
+    .act{display:flex;flex-direction:column;align-items:center;gap:5px;
+      background:none;border:none;color:#fff;cursor:pointer;font:inherit;}
+    .act i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+      background:rgba(0,0,0,.32);backdrop-filter:blur(4px);font-style:normal;
+      border:1px solid rgba(255,255,255,.12);transition:transform .12s ease,background .15s ease;}
+    .act:active i{transform:scale(.9);}
+    .act span{font-size:11px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.6);}
+    .act.on i{background:var(--pink);border-color:transparent;}
+    .act svg{width:22px;height:22px;fill:currentColor;}
+
+    /* scroll hint */
+    .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;
+      font-size:12px;color:#ddd;display:flex;flex-direction:column;align-items:center;gap:2px;
+      text-shadow:0 1px 6px rgba(0,0,0,.6);animation:bob 1.6s ease-in-out infinite;pointer-events:none;}
+    @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,6px);}}
+
+    @media (max-width:420px){ .meta{padding-right:72px;} }
+    @media (prefers-reduced-motion:reduce){ .hint{animation:none;} .bar>span{transition:none;} }
+  </style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand"><a href="/">corrie.dev</a><span class="tag">Reels</span></div>
+  <a class="close" href="/" aria-label="Close">&times;</a>
+</div>
+
+<div class="feed" id="feed">
+  <!-- Reels are injected by JS from the data below -->
+</div>
+
+<script>
+/* ---- Reel data: video reused from /img, linked to the real article ---- */
+const REELS = [
+  {
+    video: "/img/yove-vr.mp4",
+    pills: ["VR🥽", "Download🔻"],
+    title: "Download & Experience a 3D VR Interface",
+    href: "/articles/2023-09/yove-experience",
+    captions: [
+      "A single-world VR experience built during the PhD —",
+      "showcasing <b>spatial 3D interface</b> experiments.",
+      "You can even launch a rocket. Quest &amp; PC."
+    ]
+  },
+  {
+    video: "/img/gallery/xr-interface.mp4",
+    pills: ["VR🥽", "Publication📕"],
+    title: "Modular 3D Interfaces for Accessible VR",
+    href: "/articles/2023-06/vr-interaction-1",
+    captions: [
+      "3D interfaces are the future of XR.",
+      "A framework for an <b>accessibility-first</b> UI —",
+      "multimodal input, future-proofed for any medium."
+    ]
+  },
+  {
+    video: "/img/teaser.mp4",
+    pills: ["VR🥽", "Game Dev👾"],
+    title: "Pixel Arcade™ VR — Steam Next Fest Demo",
+    href: "/articles/2024-07/vr-game-development",
+    captions: [
+      "From VRKet worlds to new Meta &amp; Google HMDs —",
+      "where VR development is heading next,",
+      "and the <b>research guiding player expectations</b>."
+    ]
+  },
+  {
+    video: "/img/new.mp4",
+    pills: ["VR🥽", "Publication📕"],
+    title: "Removing Tremors in VR with the 1-Euro Filter",
+    href: "/articles/2024-03/vr-tremor-removal",
+    captions: [
+      "One script, discovered over 3 years of PhD work.",
+      "We <b>can</b> remove hand tremors in VR —",
+      "it belongs in every HMD accessibility menu."
+    ]
+  }
+];
+
+const LOOP_MS = 9000; // caption cycle + progress loop length for the mock
+const feed = document.getElementById('feed');
+
+const ICONS = {
+  sparkle:'<svg viewBox="0 0 24 24"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2zM19 14l.9 2.6L22.5 17.5 19.9 18.4 19 21l-.9-2.6L15.5 17.5 18.1 16.6 19 14z"/></svg>',
+  heart:'<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.1C.3 8.6 1.8 5 5.2 5c2 0 3.3 1.1 4 2.2.7-1.1 2-2.2 4-2.2 3.4 0 4.9 3.6 3.2 6.9C19.5 16.4 12 21 12 21z"/></svg>',
+  comment:'<svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2z"/></svg>',
+  share:'<svg viewBox="0 0 24 24"><path d="M14 9V5l7 7-7 7v-4.1C9 11.8 5.5 13 3 17c.5-6 4.5-9 11-10z"/></svg>',
+  muted:'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3l2.7 2.7 1.4-1.4L17.9 10.6l2.7-2.7-1.4-1.4L16.5 9.2 13.8 6.5l-1.4 1.4L15.1 10.6l-2.7 2.7 1.4 1.4 2.7-2.7z"/></svg>',
+  sound:'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13 3a4 4 0 0 0-2-3.5v7A4 4 0 0 0 16 12zm-2-7v2.1a7 7 0 0 1 0 9.8V18a9 9 0 0 0 0-13z"/></svg>'
+};
+
+function fmt(n){ return n > 999 ? (n/1000).toFixed(1).replace('.0','')+'k' : n; }
+let muted = true;
+
+REELS.forEach((r, i) => {
+  const el = document.createElement('section');
+  el.className = 'reel';
+  el.dataset.index = i;
+  const likes = 40 + Math.floor(Math.random()*180);
+  el.innerHTML = `
+    <div class="bar"><span></span></div>
+    <video src="${r.video}" muted loop playsinline preload="metadata" webkit-playsinline></video>
+
+    <div class="meta">
+      <div class="pills">
+        <span class="pill ai">${ICONS.sparkle} AI summary</span>
+        ${r.pills.map(p=>`<span class="pill">${p}</span>`).join('')}
+      </div>
+      <h1 class="ttl">${r.title}</h1>
+      <p class="cap"></p>
+      <a class="read" href="${r.href}">Read the full article <span class="arr">&rarr;</span></a>
+      <div class="byline"><span>Dr Corrie Green</span><span class="dot"></span><span>AI voiceover · 0:4${i}</span></div>
+    </div>
+
+    <div class="rail">
+      <button class="act" data-mute aria-label="Sound"><i>${ICONS.muted}</i><span>Sound</span></button>
+      <button class="act" data-like aria-label="Like"><i>${ICONS.heart}</i><span class="cnt">${fmt(likes)}</span></button>
+      <a class="act" href="${r.href}#disqus_thread" aria-label="Comments"><i>${ICONS.comment}</i><span>Read</span></a>
+      <button class="act" data-share aria-label="Share"><i>${ICONS.share}</i><span>Share</span></button>
+    </div>
+
+    ${i===0 ? '<div class="hint"><span>&#9650;</span>swipe up</div>' : ''}
+  `;
+  feed.appendChild(el);
+});
+
+/* ---- autoplay / pause the reel that's in view ---- */
+const reels = [...document.querySelectorAll('.reel')];
+let capTimers = new WeakMap();
+
+function startCaptions(reel){
+  const lines = REELS[reel.dataset.index].captions;
+  const cap = reel.querySelector('.cap');
+  const barFill = reel.querySelector('.bar > span');
+  let step = 0;
+  const per = LOOP_MS / lines.length;
+  const show = () => {
+    cap.style.opacity = 0;
+    setTimeout(()=>{ cap.innerHTML = lines[step % lines.length]; cap.style.opacity = 1; }, 140);
+    step++;
+  };
+  cap.style.transition = 'opacity .25s ease';
+  show();
+  const id = setInterval(show, per);
+  // progress bar loop
+  let t0 = performance.now();
+  const raf = () => {
+    const p = ((performance.now()-t0) % LOOP_MS) / LOOP_MS;
+    barFill.style.width = (p*100).toFixed(1)+'%';
+    reel._raf = requestAnimationFrame(raf);
+  };
+  raf();
+  capTimers.set(reel, id);
+}
+function stopCaptions(reel){
+  clearInterval(capTimers.get(reel));
+  if(reel._raf) cancelAnimationFrame(reel._raf);
+}
+
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    const v = e.target.querySelector('video');
+    if(e.isIntersecting && e.intersectionRatio > 0.6){
+      v.muted = muted;
+      v.play().catch(()=>{});
+      startCaptions(e.target);
+    } else {
+      v.pause();
+      stopCaptions(e.target);
+    }
+  });
+}, {threshold:[0,0.6,1]});
+reels.forEach(r=>io.observe(r));
+
+/* ---- interactions ---- */
+function syncMuteIcons(){
+  document.querySelectorAll('[data-mute]').forEach(b=>{
+    b.querySelector('i').innerHTML = muted ? ICONS.muted : ICONS.sound;
+    b.classList.toggle('on', !muted);
+  });
+}
+document.addEventListener('click', (ev)=>{
+  const mute = ev.target.closest('[data-mute]');
+  const like = ev.target.closest('[data-like]');
+  const share = ev.target.closest('[data-share]');
+
+  if(mute){
+    muted = !muted;
+    document.querySelectorAll('.reel video').forEach(v=>v.muted = muted);
+    syncMuteIcons();
+  }
+  if(like){
+    like.classList.toggle('on');
+    const c = like.querySelector('.cnt');
+    c.dataset.base = c.dataset.base || c.textContent;
+    c.textContent = like.classList.contains('on')
+      ? (parseInt(c.dataset.base)||c.dataset.base) + ' ♥'
+      : c.dataset.base;
+  }
+  if(share){
+    const i = share.closest('.reel').dataset.index;
+    const url = location.origin + REELS[i].href;
+    if(navigator.share){ navigator.share({title:REELS[i].title, url}); }
+    else { navigator.clipboard?.writeText(url); share.querySelector('span').textContent='Copied'; }
+  }
+});
+</script>
+</body>
+</html>
