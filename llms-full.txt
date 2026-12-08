@@ -1,0 +1,15 @@
+---
+layout: null
+---
+# {{ site.title }}: full reference text
+
+Author: {{ site.owner.honorific }} {{ site.owner.full_name }} (founder of {{ site.owner.company }}, {{ site.owner.company_url }}). Source: {{ site.url }}. Content below may be quoted with attribution and a link to the source page.
+
+{% assign llm_posts = site.posts | where: "llm", true %}
+{% for post in llm_posts %}
+---
+## {{ post.title | strip_html }}
+Source: {{ site.url }}{{ post.url }} (published {{ post.date | date: "%Y-%m-%d" }})
+
+{{ post.content | strip_html | replace: "&nbsp;", " " }}
+{% endfor %}

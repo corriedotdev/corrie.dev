@@ -1,0 +1,84 @@
+{% comment %} Structured data. Person/Organization/WebSite are emitted on every page so entities resolve. {% endcomment %}
+{% assign same_as = "" | split: "" %}
+{% if site.owner.scholar %}{% assign same_as = same_as | push: site.owner.scholar %}{% endif %}
+{% if site.owner.github %}{% capture u %}https://github.com/{{ site.owner.github }}{% endcapture %}{% assign same_as = same_as | push: u %}{% endif %}
+{% if site.owner.artstation %}{% capture u %}https://www.artstation.com/{{ site.owner.artstation }}{% endcapture %}{% assign same_as = same_as | push: u %}{% endif %}
+{% if site.owner.youtube %}{% capture u %}https://www.youtube.com/{{ site.owner.youtube }}{% endcapture %}{% assign same_as = same_as | push: u %}{% endif %}
+{% if site.owner.instagram %}{% capture u %}https://www.instagram.com/{{ site.owner.instagram }}{% endcapture %}{% assign same_as = same_as | push: u %}{% endif %}
+{% if site.owner.linkedin %}{% capture u %}https://www.linkedin.com/in/{{ site.owner.linkedin }}{% endcapture %}{% assign same_as = same_as | push: u %}{% endif %}
+{% if site.owner.twitter %}{% capture u %}https://twitter.com/{{ site.owner.twitter }}{% endcapture %}{% assign same_as = same_as | push: u %}{% endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "{{ site.url }}/about/#person",
+      "name": {{ site.owner.full_name | jsonify }},
+      "honorificPrefix": {{ site.owner.honorific | jsonify }},
+      "url": "{{ site.url }}/about/",
+      "image": "{{ site.url }}/img/logo.PNG",
+      "jobTitle": {{ site.owner.job | jsonify }},
+      "description": "Doctor of Philosophy in VR interaction and accessibility, Unity developer, and founder of CJG Studio.",
+      "knowsAbout": {{ site.owner.knows_about | jsonify }},
+      "worksFor": { "@id": "{{ site.owner.company_url }}/#org" },
+      "affiliation": { "@type": "CollegeOrUniversity", "name": {{ site.owner.affiliation | jsonify }}, "url": "{{ site.owner.affiliation_url }}" },
+      "sameAs": {{ same_as | jsonify }}
+    },
+    {
+      "@type": "Organization",
+      "@id": "{{ site.owner.company_url }}/#org",
+      "name": {{ site.owner.company | jsonify }},
+      "url": "{{ site.owner.company_url }}",
+      "founder": { "@id": "{{ site.url }}/about/#person" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "url": "{{ site.url }}/",
+      "name": {{ site.title | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "inLanguage": "en-GB",
+      "publisher": { "@id": "{{ site.url }}/about/#person" }
+    }
+    {% if page.layout == 'post' %},
+    {
+      "@type": "BlogPosting",
+      "@id": "{{ canonical }}#article",
+      "mainEntityOfPage": "{{ canonical }}",
+      "headline": {{ page.title | strip_html | jsonify }},
+      "description": {{ description | jsonify }},
+      "image": "{{ share_image }}",
+      "datePublished": "{{ page.date | date_to_xmlschema }}",
+      "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
+      "inLanguage": "en-GB",
+      "articleSection": {{ page.categories | jsonify }},
+      "wordCount": {{ page.content | number_of_words }},
+      "author": { "@id": "{{ site.url }}/about/#person" },
+      "publisher": { "@id": "{{ site.url }}/about/#person" },
+      "isPartOf": { "@id": "{{ site.url }}/#website" }
+    }
+    {% endif %}
+    {% if page.faq %},
+    {
+      "@type": "FAQPage",
+      "@id": "{{ canonical }}#faq",
+      "mainEntity": [{% for item in page.faq %}{ "@type": "Question", "name": {{ item.q | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | jsonify }} } }{% unless forloop.last %},{% endunless %}{% endfor %}],
+      "author": { "@id": "{{ site.url }}/about/#person" }
+    }
+    {% endif %}
+    {% if page.url == '/publications/' %}
+    {% for pub in site.data.publications %}{% if pub.status != 'article' %},
+    {
+      "@type": "ScholarlyArticle",
+      "headline": {{ pub.title | jsonify }},
+      "datePublished": "{{ pub.year }}",
+      "author": [{% for a in pub.authors %}{ "@type": "Person", "name": {{ a | jsonify }} }{% unless forloop.last %},{% endunless %}{% endfor %}],
+      "isPartOf": { "@type": "Periodical", "name": {{ pub.venue | jsonify }} },
+      "url": "{{ pub.url }}"
+    }
+    {% endif %}{% endfor %}
+    {% endif %}
+  ]
+}
+</script>

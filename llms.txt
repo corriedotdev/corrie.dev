@@ -1,0 +1,24 @@
+---
+layout: null
+---
+# {{ site.title }}
+
+> {{ site.description }}
+
+Author: {{ site.owner.honorific }} {{ site.owner.full_name }}: VR interaction researcher (PhD), Unity/C# developer, and founder of {{ site.owner.company }} ({{ site.owner.company_url }}). This site is a personal technical blog covering virtual reality interaction design, 3D user interfaces, VR accessibility and game development. It is not a company marketing site; for business enquiries see {{ site.owner.company_url }}.
+
+## About and credentials
+- [About]({{ site.url }}/about/): who the author is, focus areas, CJG Studio
+
+## Publications
+{% for pub in site.data.publications %}- [{{ pub.title }}]({% if pub.url %}{{ pub.url }}{% else %}{{ site.url }}{{ pub.post }}{% endif %}): {{ pub.authors | join: ", " }}, {{ pub.venue }}, {{ pub.year }}. {{ pub.summary }}
+{% endfor %}
+## Posts
+{% for post in site.posts %}- [{{ post.title | strip_html }}]({{ site.url }}{{ post.url }}) ({{ post.date | date: "%Y-%m-%d" }}): {{ post.excerpt | strip_html | strip_newlines | strip | truncatewords: 30 }}
+{% endfor %}
+## Optional
+- [Archive]({{ site.url }}/archive/)
+- [Categories]({{ site.url }}/categories/)
+- [RSS feed]({{ site.url }}/feed.xml)
+- [Google Scholar]({{ site.owner.scholar }})
+- [GitHub](https://github.com/{{ site.owner.github }})

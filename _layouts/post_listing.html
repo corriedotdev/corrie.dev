@@ -2,9 +2,11 @@
 layout: default
 ---
 
+<h1 class="sr-only">{{ site.title }}: {{ site.tagline }}</h1>
+
 <!-- Announcement Banner -->
 <div class="announcement-banner">
-  <a href="https://pixelarcadevr.com/press" class="announcement-link" target="_blank">
+  <a href="https://pixelarcadevr.com/press" class="announcement-link" target="_blank" rel="noopener">
     Pixel Arcade VR Out Now ➡🔗
   </a>
 </div>
@@ -12,7 +14,7 @@ layout: default
 
 
 
-{% for post in site.posts %}
+{% for post in paginator.posts %}
 <section class="post">
 
   {% if post.image.feature %}
@@ -23,7 +25,7 @@ layout: default
     {% else %}
     "{{ site.url }}/img/{{ post.image.feature }}"
     {% endif %}
-    alt="{{ post.title | escape }} feature image">
+    alt="{{ post.title | strip_html | escape }}" loading="lazy" decoding="async">
 
     {% if post.image.credit %}
     <span class="image-credit">Photo Credit: <a href="{{ post.image.creditlink }}">{{ post.image.credit }}</a></span>
@@ -40,7 +42,7 @@ layout: default
       {% if post.categories.size > 0 %}
       •
       {% for cat in post.categories %}
-        <a class="post-cat" href="{{ site.url }}/categories/#{{ cat }}">{{ cat }}</a>
+        <a class="post-cat" href="{{ site.url }}/categories/#{{ cat | slugize }}">{{ cat }}</a>
         {% unless forloop.last %}
         <span>/</span>
         {% endunless %}
@@ -80,3 +82,21 @@ layout: default
 
 </section>
 {% endfor %}
+
+{% if paginator.total_pages > 1 %}
+<nav class="pagination" aria-label="Pagination">
+  {% if paginator.previous_page %}
+  <a class="pagination-btn" href="{{ site.url }}{{ paginator.previous_page_path }}" rel="prev">&larr; Newer</a>
+  {% else %}
+  <span class="pagination-btn disabled">&larr; Newer</span>
+  {% endif %}
+
+  <span class="pagination-info">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+
+  {% if paginator.next_page %}
+  <a class="pagination-btn" href="{{ site.url }}{{ paginator.next_page_path }}" rel="next">Older &rarr;</a>
+  {% else %}
+  <span class="pagination-btn disabled">Older &rarr;</span>
+  {% endif %}
+</nav>
+{% endif %}

@@ -330,3 +330,61 @@ a.read-more {
     border-color: #5f99cf;
   }
 }
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 40px 0;
+}
+
+.pagination-btn {
+  padding: 10px 25px;
+  background-color: #EA2E99;
+  color: white;
+  font-weight: bold;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: transform 0.2s ease-in-out;
+
+  &:hover {
+    color: white;
+    transform: scale(1.1);
+  }
+
+  &.disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+}
+
+.pagination-info {
+  font-size: 14px;
+}
+
+/* VR audit checklist */
+.vr-checklist {
+  list-style: none;
+  padding-left: 0;
+  margin: 1em 0;
+
+  li {
+    margin: 0.35em 0;
+  }
+
+  label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6em;
+    cursor: pointer;
+  }
+
+  input[type="checkbox"] {
+    margin-top: 0.25em;
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    accent-color: #EA2E99;
+  }
+}

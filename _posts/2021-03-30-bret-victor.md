@@ -19,7 +19,9 @@ Local images and section placements confirmed by Corrie; original link destinati
 
 ## Foreword
 
-This is more of a real time write up of two videos I have found from quite a special computer scientist Bret Victor. He is clearly passionate about interface design and has some incredibly interesting write ups looking into the past of interaction and the initial words mentioned in early literature that is used everyday now. I am unsure on his venture using paper and stickers to code with computer vision to complete tasks. As I haven’t looked into it enough put simply.
+This is more of a real time write up of two videos I have found from quite a special computer scientist Bret Victor. He is clearly passionate about interface design and has some incredibly interesting write ups looking into the past of interaction and the initial words mentioned in early literature that is used everyday now. I am unsure on his venture using paper and stickers to code with computer vision to complete tasks. As I haven’t looked into it enough put simply. 
+
+The term "spatial" is used in this text is reference to at least the 2D UI medium - not 3D. 
 
 What I can see this being is appended to current methods of visualizing. For example writing on a white board. There is some math being written out in real time and getting a calculator is slow.. lets just have a projector beam the answer onto the whiteboard so the math is already done. We wrote the completed formulas and the computer vision did the rest. Little things like this I can see having a high impact value on society, its cheap and affordable. I will admit though I am not too sure what Dynamicland really is.. I find it hard to believe that VR can’t solve the same problem that is being described here. Why not find a more human and intuitive way of sharing ideas? Gestures? Real time communication and exchange of ideas real time with physical avatars or real time lidar scans. I don’t know but I will find out. Enjoy the write up, I was essentially a scribe for the videos.
 
@@ -102,17 +104,15 @@ Bret notes that we will need parallel programming hardware. I am uneducated on q
 
 ## Humane Representation of Thought
 
-<!-- No body text appeared under this heading in the supplied archive text; check the original capture for an embedded video. -->
+tbc
 
 ## Closing Thoughts
 
-<!-- No body text appeared under this heading in the supplied archive text. -->
+tbc
 
 ## Further Reading
 
 Check out the following links for inspiration and further reading about this topic
-
-<!-- TODO: Recover original destinations for these six links; labels preserved from the supplied archive text. -->
 
 - The Future of Programming
 - Humane Representation of Thought
