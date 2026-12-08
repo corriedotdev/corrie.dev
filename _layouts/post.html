@@ -24,6 +24,14 @@ layout: default
 
 
 <div id="post">
+  {% assign is_wip = false %}
+  {% for cat in page.categories %}{% assign c = cat | downcase %}{% if c contains "wip" or c contains "work in progress" %}{% assign is_wip = true %}{% endif %}{% endfor %}
+  {% if is_wip %}
+  <div class="wip-banner" role="note">
+    <span class="wip-banner__icon" aria-hidden="true">🚧</span>
+    <span><strong>Work in progress.</strong> This post is unfinished and still being written — details may change.</span>
+  </div>
+  {% endif %}
   <header class="post-header">
     <h1 title="{{ page.title | escape }}">{{ page.title }}</h1>
     <span class="post-meta">

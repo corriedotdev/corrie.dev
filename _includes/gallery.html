@@ -10,7 +10,7 @@ https://stackoverflow.com/a/29039740/3133059
     {% for img in row %}
         <p> 
             <a href="{{ site.url }}{{ img.url }}" target="_blank">
-                <img src="{{ site.url }}{{ img.url }}" alt="{{ img.alt }}" width="500"/>
+                <img src="{{ site.url }}{{ img.url }}" alt="{% if img.alt.size > 3 and img.alt != 'vr filter' %}{{ img.alt | escape }}{% else %}{{ page.title | strip_html | escape }}, figure {{ include.gallery }}{% endif %}" width="500" loading="lazy"/>
                 
             </a>
         </p> 

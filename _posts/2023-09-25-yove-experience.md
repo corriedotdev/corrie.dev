@@ -1,8 +1,10 @@
 ---
 layout: post
+llm: true
+promo_video: /img/yove-vr.mp4
 title: "Download & Experience the 3D VR Interface here"
 excerpt: "Download the PC and Quest Standalone experience of YOVE. A very small single world experience that showcases some VR experiments completed during the PhD. Launch a rocket too. Your Own Virtual Environment"
-categories: [VR🥽, Download🔻]
+categories: [VR🥽, Research👨‍🔬, Download🔻]
 comments: true
 image:
   feature: feature/13.jpg

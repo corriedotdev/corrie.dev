@@ -1,0 +1,54 @@
+# Single source of truth: used by /publications/, llms.txt and JSON-LD.
+- title: "Modular 3D Interface Design for Accessible VR Applications"
+  authors: ["Corrie Green", "Yang Jiang", "John Isaacs"]
+  venue: "Virtual, Augmented and Mixed Reality, 15th International Conference (VAMR), HCI International 2023, Springer"
+  year: 2023
+  status: published
+  type: inproceedings
+  booktitle: "Virtual, Augmented and Mixed Reality (HCII 2023)"
+  doi: "10.1007/978-3-031-35634-6_2"
+  key: green2023modular
+  url: "https://link.springer.com/chapter/10.1007/978-3-031-35634-6_2"
+  preprint: "https://arxiv.org/abs/2304.10541"
+  code: "https://github.com/corriedotdev/vr-modular-3d-gui"
+  post: "/articles/2023-06/vr-interaction-1"
+  summary: "A modular 3D interface framework for VR that lets users place interface elements in space, supports multiple input methods and puts accessibility first."
+- title: "Tremor Reduction for Accessible Ray Based Interaction in VR Applications"
+  authors: ["Corrie Green", "Yang Jiang", "John Isaacs", "Michael Heron"]
+  venue: "arXiv pre-print (journal submission pending)"
+  year: 2024
+  status: preprint
+  type: misc
+  eprint: "2405.07335"
+  key: green2024tremor
+  url: "https://arxiv.org/abs/2405.07335"
+  code: "https://github.com/corriedotdev/vr-tremor-reduction"
+  post: "/articles/2024-03/vr-tremor-removal"
+  summary: "A low-pass (1-Euro) filter that reduces involuntary hand tremor in ray-based VR interaction, lowering the fine motor skill demanded by VR interfaces."
+- title: "Pixel Arcade VR: how PhD UI/UX research shaped an indie VR game"
+  authors: ["Corrie Green"]
+  venue: "Game Developer (gamedeveloper.com), industry article"
+  year: 2024
+  status: article
+  post: "/articles/2024-07/vr-game-development"
+  summary: "Industry write-up on applying VR interface research to shipping an indie VR game."
+- title: "Augmenting Heritage: An Open-Source Multiplatform AR Application"
+  authors: ["Corrie Green"]
+  venue: "arXiv pre-print"
+  year: 2023
+  status: preprint
+  type: misc
+  eprint: "2310.13700"
+  key: green2023heritage
+  url: "https://arxiv.org/abs/2310.13700"
+  summary: "A cost-effective pipeline using NeRF-based scanning and open-source web tools so museums and heritage sites can show scanned artefacts in mobile AR without a proprietary app."
+- title: "An Accessible Toolkit for 360 VR Studies"
+  authors: ["Corrie Green", "Chloë Farr", "Yang Jiang"]
+  venue: "arXiv pre-print"
+  year: 2023
+  status: preprint
+  type: misc
+  eprint: "2304.03652"
+  key: green2023toolkit
+  url: "https://arxiv.org/abs/2304.03652"
+  summary: "An open-source, game-engine-based desktop toolkit that lets researchers run immersive 360-degree VR studies accessibly."

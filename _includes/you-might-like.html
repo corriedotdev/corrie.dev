@@ -1,0 +1,169 @@
+{% assign promos = site.posts | where_exp: "p", "p.promo_video" %}
+{% if promos.size > 0 %}
+<aside class="yml" aria-label="Recommended video">
+  <div class="yml-banner" id="yml-banner">
+    <video id="yml-vid" class="yml-vid" muted loop playsinline preload="none" webkit-playsinline></video>
+    <div class="yml-scrim"></div>
+
+    <button type="button" class="yml-next" aria-label="Show the next video">&#8250;</button>
+
+    <a class="yml-link" id="yml-link" href="#">
+      <div class="yml-cats" id="yml-cats"></div>
+      <h3 class="yml-title" id="yml-title"></h3>
+      <p class="yml-ex" id="yml-ex"></p>
+      <span class="yml-cta">Read More <span class="yml-arr">&rarr;</span></span>
+    </a>
+
+    <div class="yml-progress" aria-hidden="true"><span class="yml-bar" id="yml-bar"></span></div>
+  </div>
+
+  <script id="yml-data" type="application/json">
+  [
+    {% for p in promos %}
+    {
+      "v": {{ p.promo_video | jsonify }},
+      "t": {{ p.title | strip_html | jsonify }},
+      "u": {{ p.url | prepend: site.url | jsonify }},
+      "e": {{ p.excerpt | strip_html | strip_newlines | truncatewords: 20 | jsonify }},
+      "c": {{ p.categories | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+  </script>
+
+  <style>
+    .yml{margin:0 0 2rem;font-family:"Source Sans Pro","Helvetica Neue",Helvetica,Arial,sans-serif;}
+
+    .yml-next{position:absolute;bottom:1rem;right:.9rem;z-index:3;
+      width:40px;height:40px;border-radius:50%;cursor:pointer;padding:0 0 3px;
+      border:1.5px solid rgba(255,255,255,.7);background:rgba(0,0,0,.35);
+      -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+      color:#fff;font-size:24px;line-height:1;display:grid;place-items:center;
+      transition:background .15s ease,transform .12s ease,border-color .15s ease;}
+    .yml-next:hover{background:#e80a89;border-color:#e80a89;transform:scale(1.06);}
+    .yml-next:active{transform:scale(.94);}
+
+    .yml-banner{position:relative;width:100%;height:clamp(210px,30vw,320px);
+      border-radius:16px;overflow:hidden;background:#0a0a0a;isolation:isolate;
+      box-shadow:0 8px 30px rgba(0,0,0,.18);}
+    .yml-banner:hover{box-shadow:0 14px 42px rgba(0,0,0,.26);}
+
+    .yml-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+      z-index:0;transform:scale(1.02);animation:ymlpan 24s ease-in-out infinite alternate;}
+    @keyframes ymlpan{from{transform:scale(1.02) translate(0,0);}to{transform:scale(1.12) translate(-1.5%,-1%);}}
+
+    .yml-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
+      background:
+        linear-gradient(to top, rgba(0,0,0,.88) 2%, rgba(0,0,0,.45) 34%, rgba(0,0,0,0) 62%),
+        linear-gradient(to right, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 55%);}
+
+    .yml-link{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;
+      justify-content:flex-end;gap:.1rem;padding:clamp(1rem,2.4vw,1.6rem);
+      padding-bottom:calc(clamp(1rem,2.4vw,1.6rem) + 6px);
+      text-decoration:none;color:#fff;}
+
+    .yml-cats{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.5rem;}
+    .yml-cat{font-size:.72rem;font-weight:600;color:#fff;
+      background:rgba(255,255,255,.16);backdrop-filter:blur(4px);
+      border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:.12rem .6rem;}
+
+    .yml-title{margin:0 0 .4rem;font-size:clamp(1.3rem,2.9vw,2rem);line-height:1.15;font-weight:700;
+      color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.55);max-width:34ch;}
+    .yml-ex{margin:0 0 .85rem;font-size:.92rem;line-height:1.4;color:#e9e9e9;
+      text-shadow:0 1px 6px rgba(0,0,0,.6);max-width:52ch;
+      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+
+    .yml-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:.4rem;
+      background:#fff;color:#0a0a0a;font-weight:700;font-size:.9rem;
+      padding:.5rem 1.05rem;border-radius:999px;transition:transform .12s ease,background .15s ease;}
+    .yml-banner:hover .yml-cta{background:#e80a89;color:#fff;}
+    .yml-arr{display:inline-block;transition:transform .15s ease;}
+    .yml-banner:hover .yml-arr{transform:translateX(4px);}
+
+    /* bottom loading bar — fills until the next video */
+    .yml-progress{position:absolute;left:0;right:0;bottom:0;z-index:3;height:4px;
+      background:rgba(255,255,255,.22);}
+    .yml-bar{display:block;height:100%;width:0;
+      background:linear-gradient(90deg,#e80a89,#ff5cb8);box-shadow:0 0 8px rgba(232,10,137,.6);}
+
+    @media (max-width:600px){
+      .yml-banner{height:clamp(190px,52vw,240px);}
+      .yml-ex{display:none;}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .yml-vid{animation:none;transform:none;}
+      .yml-cta,.yml-arr{transition:none;}
+    }
+  </style>
+
+  <script>
+  (function(){
+    var data;
+    try{ data = JSON.parse(document.getElementById('yml-data').textContent); }catch(e){ return; }
+    if(!data || !data.length) return;
+
+    var banner=document.getElementById('yml-banner'),
+        link=document.getElementById('yml-link'),
+        vid=document.getElementById('yml-vid'),
+        titleEl=document.getElementById('yml-title'),
+        exEl=document.getElementById('yml-ex'),
+        catsEl=document.getElementById('yml-cats'),
+        bar=document.getElementById('yml-bar'),
+        current=-1;
+
+    var INTERVAL=8000;           // ms each video shows before the next
+    var acc=0, lastTs=null, hovering=false, visible=true, raf=null;
+
+    function render(i){
+      var d=data[i]; current=i;
+      link.setAttribute('href', d.u);
+      titleEl.textContent=d.t;
+      exEl.textContent=d.e;
+      catsEl.innerHTML=(d.c||[]).map(function(c){
+        return '<span class="yml-cat">'+String(c).replace(/[<>&]/g,'')+'</span>';
+      }).join('');
+      vid.src=d.v;
+      vid.load();
+      vid.play().catch(function(){});
+      acc=0; bar.style.width='0%';
+    }
+
+    function advance(){ render(data.length===1 ? 0 : (current+1)%data.length); }
+
+    // start on a random video so the homepage varies between visits
+    render(data.length===1 ? 0 : Math.floor(Math.random()*data.length));
+
+    // drive the loading bar + auto-advance (paused while hovered or off-screen)
+    function tick(ts){
+      if(lastTs===null) lastTs=ts;
+      var dt=ts-lastTs; lastTs=ts;
+      if(!hovering && visible && data.length>1){
+        acc+=dt;
+        var pct=acc/INTERVAL; if(pct>1) pct=1;
+        bar.style.width=(pct*100).toFixed(2)+'%';
+        if(acc>=INTERVAL) advance();
+      }
+      raf=requestAnimationFrame(tick);
+    }
+    raf=requestAnimationFrame(tick);
+
+    banner.addEventListener('mouseenter',function(){ hovering=true; vid.pause(); });
+    banner.addEventListener('mouseleave',function(){ hovering=false; if(visible) vid.play().catch(function(){}); });
+
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(ents){
+        ents.forEach(function(e){
+          visible=e.isIntersecting;
+          if(visible && !hovering){ vid.play().catch(function(){}); } else { vid.pause(); }
+        });
+      },{threshold:0.3}).observe(banner);
+    }
+
+    document.querySelector('.yml-next').addEventListener('click',function(ev){
+      ev.preventDefault();
+      advance();
+    });
+  })();
+  </script>
+</aside>
+{% endif %}

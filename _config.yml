@@ -4,10 +4,11 @@
 ####################################
 #
 title: Corrie Dev
+tagline: "VR interaction, accessibility and Unity research"
 email:
-description: Corrie.dev blog.
+description: "Research notes and tools on virtual reality interaction, 3D interface design and VR accessibility by Dr Corrie Green, Unity developer and founder of CJG Studio."
 url: "https://corrie.dev" # the base hostname & protocol for your site
-keywords: ["corrie blog", "corrie dev", "virtual reality ui design", "vr 3d interface", "VR blog", "corrie dev blog", "corrie green", "developer", "vr interface design", "virtual reality interfaces", "unity", "c#", "tutorials", "vr", "virtual reality", "xr", "virtual reality developer", "corrie phd"]
+keywords: ["virtual reality interaction", "VR accessibility", "3D user interface", "VR UI design", "Unity", "C#", "XR development", "VR research", "Corrie Green", "CJG Studio"]
 
 
 
@@ -21,6 +22,20 @@ markdown:          kramdown
 highlighter:       rouge
 excerpt_separator: <!--more-->
 permalink:         /articles/:year-:month/:title
+
+exclude:
+  - agent
+  - serve.bat
+  - Gemfile
+  - Gemfile.lock
+  - tools/2d-to-vr-interaction/SKILL.md
+  - tools/steam-audio-hearing-compensation/SKILL.md
+
+plugins:
+  - jekyll-paginate
+  - jekyll-sitemap
+paginate:          10
+paginate_path:     "/page:num/"
 
 kramdown:
   auto_ids: true
@@ -36,6 +51,14 @@ kramdown:
 #
 owner:
   name: Corrie Dev Blog
+  full_name: Corrie Green
+  honorific: Dr
+  company: CJG Studio
+  affiliation: "Robert Gordon University"
+  affiliation_url: "https://www.rgu.ac.uk"
+  scholar: "https://scholar.google.com/citations?user=W-m3jk4AAAAJ"
+  company_url: "https://cjgstudio.com"
+  knows_about: ["Virtual reality interaction design", "3D user interfaces", "VR accessibility", "Unity", "C#", "Game development", "XR development"]
   avatar: logo-loop.mp4 #logo.PNG
   job: "VR Research and Development"
   bio: "PhD, Game Dev, Unity, C#, UI & UX." #"This is my page on the internet." Interested in Design, Unity, C#, UX & literally anything.
